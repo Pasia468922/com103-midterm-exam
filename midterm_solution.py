@@ -85,3 +85,35 @@ for match_num in range(1, 5):
 
     else:
         print("Invalid hero selection.")
+                
+print(f"\n{'=' * 50}")
+print(f"{' ':>10}{ign} -- MATCH LOG ({rank.title()}){' ':<10}")
+print("=" * 50)
+        
+for heroes_used in range(len(chosen_heroes)):
+    print(f"[{heroes_used + 1}] {chosen_heroes[heroes_used]:<10}| KDA: {match_kda[heroes_used]:<6.2f}| {match_result[heroes_used]:<5}| {performance[heroes_used]}")
+
+print("-" * 50)
+print(f"Matches Played : {matches_played}")
+print(f"Wins : {wins:<2}| {'Losses':>6} : {losses}")
+
+if matches_played > 0:
+    win_rate = wins / matches_played * 100
+    print(f"{'Win Rate':<14} : {int(win_rate)}%")
+
+else:
+    print(f"{'Win Rate':<14} : 0%")
+
+for kda_num in range(len(match_kda)):
+    if match_kda[kda_num] > best_kda:
+        best_kda = match_kda[kda_num]
+        best_hero_num = kda_num
+
+if matches_played > 0:
+    best_match = f"[{best_hero_num + 1}] {chosen_heroes[best_hero_num]} (KDA: {best_kda:.2f})"
+
+else:
+    best_match = "None"
+
+print(f"{'Best Match':<14} : {best_match}")
+print("=" * 50)
